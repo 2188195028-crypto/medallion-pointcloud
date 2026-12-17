@@ -1,8 +1,8 @@
 /* ============================================================
    showcase.css — 繁荣昌盛 · 点云展陈 / 落地实景 / 项目档案
-   主题：浅色纸面——四幕统一暖白纸底 #f4efe6（2026-12-17 由墨夜深底改浅），
-         不叠加条纹/纹理，文字与强调色统一用墨色系
-   主色：宣纸 #f4efe6 / 墨 #1f1b16 / 陶土 #a5452f / 金 #a98643
+   主题：墨夜纯色——四幕统一沿用首幕墨夜底 #141311，不叠加条纹/纹理，
+         文字与强调色统一反转为浅色
+   主色：墨夜 #141311 / 宣纸 #f4efe6 / 陶土 #c4705a / 金 #c4a76f
    作者：Ligong-Wenchang  日期：2026-10-19
    ============================================================ */
 
@@ -11,8 +11,8 @@
   /* 墨夜宣纸（全站）：首幕墨夜，后三幕宣纸/暖灰纸/米白；
      朱砂只做指引（小标题短线、CTA、滑杆），石绿与金作辅色。
      令牌名沿用旧语义，避免历史选择器失效。 */
-  --bg: #f4efe6;            /* 纸面底色（浅色主题，与作品集暖白统一） */
-  --bg-deep: #e9e2d4;       /* 同色系深一档，画框/加载底 */
+  --bg: #141311;            /* 首幕墨夜墙面 */
+  --bg-deep: #0e0d0b;       /* 同色系暗一档，画框/加载底 */
   --paper: #f4efe6;         /* 实景幕宣纸 */
   --paper-raised: #fbf7ef;  /* 对比幕米白 */
   --dossier-bg: #eae3d6;    /* 档案幕暖灰纸 */
@@ -81,7 +81,7 @@
 html {
   scroll-behavior: smooth;
   scrollbar-width: thin;
-  scrollbar-color: rgba(31, 27, 22, 0.32) var(--bg);
+  scrollbar-color: rgba(207, 199, 186, 0.32) var(--bg);
 }
 
 html,
@@ -107,11 +107,11 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(31, 27, 22, 0.24);
+  background: rgba(207, 199, 186, 0.28);
 }
 
 ::selection {
-  background: rgba(31, 27, 22, 0.14);
+  background: rgba(244, 239, 230, 0.18);
 }
 
 a {
@@ -140,8 +140,29 @@ img {
 /* ============================================================
    第一幕 · 点云展陈
    ============================================================ */
-/* 浅色主题（2026-12-17）：四幕统一使用 :root 的纸面令牌（暖白 #f4efe6 底 +
-   墨色文字），不再在区块上反转为深底浅字；:root 的别名已指向同一组值。 */
+/* 四幕统一墨夜纯色底（2026-10-19）：第二幕起不再使用纸面底色，
+   全部沿用首幕的 #141311 并只保留纯色（不叠加条纹/纹理）。
+   文字令牌在深底上统一反转；别名必须在此重新声明——var() 在声明处
+   解析，:root 的 --ivory-soft 不会跟随子级的 --ink-soft 变化。 */
+#hero,
+.feature,
+.dossier,
+.compare {
+  --ink: #f4efe6;
+  --ink-soft: #cfc7ba;
+  --ink-subtle: #a8a093;
+  --ink-line: rgba(244, 239, 230, 0.22);
+  --cinnabar: #c4705a;
+  --cinnabar-ink: #d98c73;
+  --cinnabar-deep: #e0a08a;
+  --celadon: #a8bfa9;
+  --celadon-dark: #a8bfa9;
+  --gold: #c4a76f;
+  --ivory: var(--ink);
+  --ivory-soft: var(--ink-soft);
+  --ivory-subtle: var(--ink-subtle);
+  --terracotta: var(--gold);
+}
 
 #hero {
   position: relative;
@@ -149,13 +170,13 @@ img {
   height: 100svh;
 }
 
-/* 首幕的色点描边与工艺标签边框用墨色细线，浅底上保持可见 */
+/* 首幕的色点描边与工艺标签边框要跟着反白，否则墨夜线上看不见 */
 #hero #palette li::before {
-  outline-color: rgba(31, 27, 22, 0.35);
+  outline-color: rgba(244, 239, 230, 0.4);
 }
 
 #hero #tags li {
-  border-color: rgba(31, 27, 22, 0.28);
+  border-color: rgba(244, 239, 230, 0.32);
 }
 
 /* 首幕不叠加任何背景纹理：墨夜纯色由 WebGL scene.background 提供，
@@ -1361,8 +1382,21 @@ img {
 }
 
 /* ============================================================
-   加载 / 错误状态（浅色主题：直接用 :root 的纸面 + 墨色令牌）
+   加载 / 错误状态
+   两个覆盖层都压在炭灰舞台上，必须反转为浅灰字，
+   否则 :root 的浅色语义令牌会让文字与底色同深。
    ============================================================ */
+#loading,
+#error {
+  --ink: #f4efe6;
+  --ink-soft: #cfc7ba;
+  --ink-subtle: #a8a093;
+  --ivory: var(--ink);
+  --ivory-soft: var(--ink-soft);
+  --ivory-subtle: var(--ink-subtle);
+  --cinnabar: #c4705a;
+  --terracotta: #c4a76f;
+}
 
 #loading {
   position: fixed;
@@ -1418,7 +1452,7 @@ img {
   font-size: 13px;
   color: var(--ivory);
   background: transparent;
-  border: 1px solid rgba(31, 27, 22, 0.32);
+  border: 1px solid rgba(244, 239, 230, 0.32);
   border-radius: 3px;
   padding: 8px 22px;
   cursor: pointer;

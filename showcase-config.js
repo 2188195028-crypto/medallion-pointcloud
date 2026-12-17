@@ -196,7 +196,7 @@ export default {
   // gcore 镜像不参与该重定向:实测 200 + ACAO:* + crossOrigin 取色可用(1.5s)。
   // three 模块仍走 cdn.jsdelivr.net(URL 写在 index.html importmap 里),那是 .js,
   // 不受图片重定向影响,**不要为了"统一主机"把它们一起改过来或把这里改回去**。
-  cdnBase: "https://gcore.jsdelivr.net/gh/2188195028-crypto/medallion-pointcloud@v2.3/",
+  cdnBase: "https://gcore.jsdelivr.net/gh/2188195028-crypto/medallion-pointcloud@v2.2/",
   // 参考照片(粒子取色源):模型贴图与照片四季布局不一致(照片左侧为黛蓝雪山、
   // 右上为朱红秋山,模型贴图缺失这些色域),按粒子盘面位置采样照片像素,
   // 保证渲染颜色布局与照片一致。照片 232KB,需随仓库入库(GitHub Pages)。
@@ -216,7 +216,7 @@ export default {
   // 完整令牌在 showcase.css 顶部。
   // bg 同时写入 WebGL 场景背景，必须与 CSS --bg 一致，否则滚到章节边缘会露色差。
   theme: {
-    bg: "#f4efe6",
+    bg: "#141311",
     ink: "#1f1b16",
     paper: "#f4efe6",
     cinnabar: "#a5452f",
@@ -230,7 +230,7 @@ export default {
 
   // ---- 分辨率基准（1280×720）----
   referenceViewport: { width: 1280, height: 720 },
-  referencePointSize: 2.1, // 1280×720 下基础粒子直径（CSS 逻辑像素）
+  referencePointSize: 1.35, // 1280×720 下基础粒子直径（CSS 逻辑像素）
 
   // ---- 整页布局连续缩放 ----
   layoutScaleMode: "min-scale", // min(vw/1280, vh/720)
@@ -276,7 +276,7 @@ export default {
     portraitCenterY: -0.12,
     // 克制 Bloom：低强度 + 半分辨率采样，不吞回纹边框与山水纹饰。
     // 墨夜 #141311 底上 0.18/0.82 只轻轻托亮鎏金与米白粒子，不会糊成白雾。
-    bloomStrength: 0.0,
+    bloomStrength: 0.18,
     bloomRadius: 0.5,
     bloomThreshold: 0.82,
     bloomResolution: 0.5,
