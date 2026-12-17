@@ -12,10 +12,40 @@
   <script type="importmap">
   {
     "imports": {
-      "three": "https://cdn.jsdelivr.net/gh/2188195028-crypto/medallion-pointcloud@v2.2/assets/three/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/gh/2188195028-crypto/medallion-pointcloud@v2.2/assets/three/"
+      "three": "https://cdn.jsdelivr.net/gh/2188195028-crypto/medallion-pointcloud@v2.4/assets/three/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/gh/2188195028-crypto/medallion-pointcloud@v2.4/assets/three/"
     }
   }
+  </script>
+  <!-- 加载加速（2026-12-17）：预连接 CDN + 模块并行预载 + 粒子/照片解析阶段预取。
+       原先模块串行瀑布(showcase → three.module → three.core → 后处理 → 粒子)约 10s 才成形；
+       现在 HTML 一解析就并行拉全部模块与数据，成形时间大幅缩短。 -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://gcore.jsdelivr.net" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/2188195028-crypto/medallion-pointcloud@v2.4/showcase.js" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/2188195028-crypto/medallion-pointcloud@v2.4/showcase-config.js" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/2188195028-crypto/medallion-pointcloud@v2.4/assets/three/three.module.js" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/2188195028-crypto/medallion-pointcloud@v2.4/assets/three/three.core.js" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/2188195028-crypto/medallion-pointcloud@v2.4/assets/three/postprocessing/EffectComposer.js" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/2188195028-crypto/medallion-pointcloud@v2.4/assets/three/postprocessing/RenderPass.js" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/2188195028-crypto/medallion-pointcloud@v2.4/assets/three/postprocessing/UnrealBloomPass.js" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/2188195028-crypto/medallion-pointcloud@v2.4/assets/three/postprocessing/ShaderPass.js" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/2188195028-crypto/medallion-pointcloud@v2.4/assets/three/postprocessing/MaskPass.js" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/2188195028-crypto/medallion-pointcloud@v2.4/assets/three/postprocessing/Pass.js" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/2188195028-crypto/medallion-pointcloud@v2.4/assets/three/shaders/CopyShader.js" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/gh/2188195028-crypto/medallion-pointcloud@v2.4/assets/three/shaders/LuminosityHighPassShader.js" crossorigin />
+  <script>
+    // 粒子数据与参考照片在解析阶段就发起请求，showcase.js 直接消费（见 loadParticleData / loadPhotoTexture）
+    (function () {
+      try {
+        var base = "https://gcore.jsdelivr.net/gh/2188195028-crypto/medallion-pointcloud@v2.4/";
+        var bin = fetch(base + "assets/particles.bin");
+        var img = new Image();
+        img.crossOrigin = "anonymous";
+        img.src = base + "assets/reference.jpg";
+        window.__wbPrefetch = { bin: bin, photo: img };
+      } catch (e) {}
+    })();
   </script>
 </head>
 <body>
@@ -209,7 +239,7 @@
        ?local=1(调试参数):跳过 CDN 直接用工作区文件——改动尚未发版时,
        用本地服务器预览新代码(需 http,file:// 的相对模块导入会被 CORS 拦) -->
   <script type="module">
-    const cdn = "https://cdn.jsdelivr.net/gh/2188195028-crypto/medallion-pointcloud@v2.2/";
+    const cdn = "https://cdn.jsdelivr.net/gh/2188195028-crypto/medallion-pointcloud@v2.4/";
     const useLocal = location.search.indexOf("local=1") !== -1;
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     let ok = false;

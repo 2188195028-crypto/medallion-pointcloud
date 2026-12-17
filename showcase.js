@@ -1156,7 +1156,18 @@ async function loadParticleData() {
   // CDN 优先(国内快,热缓存 ~2s),超时/失败回退同源(慢但可用)。
   // 15s 容忍 jsDelivr 推新 commit 后的冷缓存回源(实测冷缓存 ~6s)。
   let buf = null;
-  if (config.cdnBase) {
+  // 预取优先（2026-12-17）：index.html 解析阶段已发起 particles.bin 请求，与模块下载并行；
+  // 消费预取 Promise，失败再走原 CDN → 同源回退链。
+  const pre = typeof window !== "undefined" && window.__wbPrefetch && window.__wbPrefetch.bin;
+  if (pre) {
+    try {
+      const res = await pre;
+      if (res && res.ok) buf = await res.arrayBuffer();
+    } catch (e) {
+      console.warn("[showcase] 预取粒子数据失败,回退 CDN/本地", e.message || e);
+    }
+  }
+  if (config.cdnBase && !buf) {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 15000);
     try {
@@ -1309,7 +1320,8 @@ let photoTex = null; // { data, w, h, cx, cy, radius }
 
 function loadPhotoTexture() {
   return new Promise((resolve) => {
-    const img = new Image();
+    // 预取图片（index.html 解析阶段已设置 src）；没有预取时按原逻辑新建
+    const img = (window.__wbPrefetch && window.__wbPrefetch.photo) || new Image();
     // 照片可能来自 CDN(crossOrigin=anonymous 避免 canvas 被跨域污染,getImageData 才能用)
     img.crossOrigin = "anonymous";
     // jsDelivr 对不存在的 tag 偶发"挂起"(请求不成功也不失败、onerror 永不触发),
@@ -1371,7 +1383,15 @@ function loadPhotoTexture() {
       }
       resolve();
     };
-    img.src = config.cdnBase ? config.cdnBase + config.photoPath : config.photoPath;
+    if (img.src) {
+      // 预取图片：可能已经加载完成或已经失败（事件早于处理器绑定，需手动补发一次）
+      if (img.complete) {
+        if (img.naturalWidth > 0) img.onload();
+        else if (img.onerror) img.onerror();
+      }
+    } else {
+      img.src = config.cdnBase ? config.cdnBase + config.photoPath : config.photoPath;
+    }
   });
 }
 

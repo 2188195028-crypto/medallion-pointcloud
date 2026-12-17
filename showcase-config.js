@@ -196,7 +196,7 @@ export default {
   // gcore 镜像不参与该重定向:实测 200 + ACAO:* + crossOrigin 取色可用(1.5s)。
   // three 模块仍走 cdn.jsdelivr.net(URL 写在 index.html importmap 里),那是 .js,
   // 不受图片重定向影响,**不要为了"统一主机"把它们一起改过来或把这里改回去**。
-  cdnBase: "https://gcore.jsdelivr.net/gh/2188195028-crypto/medallion-pointcloud@v2.2/",
+  cdnBase: "https://gcore.jsdelivr.net/gh/2188195028-crypto/medallion-pointcloud@v2.4/",
   // 参考照片(粒子取色源):模型贴图与照片四季布局不一致(照片左侧为黛蓝雪山、
   // 右上为朱红秋山,模型贴图缺失这些色域),按粒子盘面位置采样照片像素,
   // 保证渲染颜色布局与照片一致。照片 232KB,需随仓库入库(GitHub Pages)。
