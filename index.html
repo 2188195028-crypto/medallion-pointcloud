@@ -5,15 +5,15 @@
   <title>繁荣昌盛 · 点云展陈与落地实景</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="《繁荣昌盛》四季山水圆盘的点云展陈：九万颗粒子、汉中福地茶业墙面落地实景，以及同机位改造前后对比。" />
-  <meta name="theme-color" content="#141311" />
+  <meta name="theme-color" content="#f4efe6" />
   <link rel="stylesheet" href="showcase.css" />
   <!-- three.js 模块走 jsDelivr CDN(国内加载快:Pages 实测 three.core.js 需 14s,
        jsDelivr ~2s;仓库 assets/three/ 已入库,离线开发可改回 ./assets/three/) -->
   <script type="importmap">
   {
     "imports": {
-      "three": "https://cdn.jsdelivr.net/gh/2188195028-crypto/medallion-pointcloud@v2.2/assets/three/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/gh/2188195028-crypto/medallion-pointcloud@v2.2/assets/three/"
+      "three": "https://cdn.jsdelivr.net/gh/2188195028-crypto/medallion-pointcloud@v2.3/assets/three/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/gh/2188195028-crypto/medallion-pointcloud@v2.3/assets/three/"
     }
   }
   </script>
@@ -209,7 +209,7 @@
        ?local=1(调试参数):跳过 CDN 直接用工作区文件——改动尚未发版时,
        用本地服务器预览新代码(需 http,file:// 的相对模块导入会被 CORS 拦) -->
   <script type="module">
-    const cdn = "https://cdn.jsdelivr.net/gh/2188195028-crypto/medallion-pointcloud@v2.2/";
+    const cdn = "https://cdn.jsdelivr.net/gh/2188195028-crypto/medallion-pointcloud@v2.3/";
     const useLocal = location.search.indexOf("local=1") !== -1;
     const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     let ok = false;

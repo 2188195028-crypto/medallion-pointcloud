@@ -1419,6 +1419,21 @@ function remapColorsToPalette(colors) {
 function buildPoints(data, stats) {
   if (photoTex) applyPhotoColors(data.targets, data.colors); // 照片取色(优先)
   else remapColorsToPalette(data.colors); // 回退:色板重映射
+  // 浅色纸底（2026-12-17）：压暗过亮粒子、提高饱和度并整体压一档，
+  // 避免米白/浅色粒子在 #f4efe6 纸面上消失，让金红青绿在浅底上仍然清楚。
+  {
+    const cols = data.colors;
+    for (let k = 0; k < cols.length; k += 3) {
+      let r = cols[k], g = cols[k + 1], b = cols[k + 2];
+      const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+      if (lum > 0.56) { const kk = 0.56 / lum; r *= kk; g *= kk; b *= kk; }
+      const gray = (r + g + b) / 3;
+      r = gray + (r - gray) * 1.5; g = gray + (g - gray) * 1.5; b = gray + (b - gray) * 1.5;
+      cols[k] = Math.max(0, Math.min(1, r * 0.76));
+      cols[k + 1] = Math.max(0, Math.min(1, g * 0.68));
+      cols[k + 2] = Math.max(0, Math.min(1, b * 0.55));
+    }
+  }
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute("position", new THREE.BufferAttribute(data.targets, 3));
   geometry.setAttribute("aStart", new THREE.BufferAttribute(data.starts, 3));
@@ -1481,6 +1496,8 @@ function applyLayout() {
   // 粒子缩放：模型屏幕高度严格跟随 Canvas 高度（固定 FOV + 归一化模型）
   uniforms.uViewportScale.value = h / RV.height;
   uniforms.uPixelRatio.value = renderer.getPixelRatio();
+  // 浅色纸底（2026-12-17）：竖屏/触屏下粒子更密，点径缩一档避免糊成一片
+  uniforms.uSize.value = REF * ((TOUCH_DEVICE || IS_PORTRAIT()) ? 0.5 : 1);
 
   // 整页连续布局缩放：桌面以 1280×720 为基准；竖屏以宽度 700px 为基准(手机字号)
   const layoutScale = IS_PORTRAIT()
